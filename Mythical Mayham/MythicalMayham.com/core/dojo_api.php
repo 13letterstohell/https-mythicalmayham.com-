@@ -1,0 +1,1 @@
+{"success":true,"data":{"character_id":10395,"server_time":1798692373,"revision":3155,"current":48,"capacity":48,"next_at":null,"interval":900,"cost":4},"server_time_ms":1798692373362}

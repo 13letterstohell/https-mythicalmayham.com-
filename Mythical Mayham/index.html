@@ -1,0 +1,136 @@
+<!DOCTYPE html>https://mythicalmayham.com/<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Log in to Mythical Mayham and continue your champion's journey.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/preportal.css">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">    <title>Login - Mythical Mayham</title>
+
+    <style>
+        /* Keep username/password fields dark even when the browser/password manager autofills them. */
+        /* Force login-field text to remain white in every interaction state. */
+        .preportal-input,
+        .preportal-input:hover,
+        .preportal-input:focus,
+        .preportal-input:active {
+            color: #fff !important;
+            -webkit-text-fill-color: #fff !important;
+            caret-color: #fff !important;
+        }
+
+        .preportal-input:-webkit-autofill,
+        .preportal-input:-webkit-autofill:hover,
+        .preportal-input:-webkit-autofill:focus,
+        .preportal-input:-webkit-autofill:active {
+            color: #fff !important;
+            -webkit-text-fill-color: #fff !important;
+            caret-color: #fff !important;
+            -webkit-box-shadow: 0 0 0 1000px var(--backgroundblue) inset !important;
+            box-shadow: 0 0 0 1000px var(--backgroundblue) inset !important;
+            border-color: var(--darkgray) !important;
+            transition: background-color 9999s ease-out 0s;
+        }
+
+        /* Chromium may style autofilled text through its first-line pseudo-element. */
+        .preportal-input:-webkit-autofill::first-line {
+            color: #fff !important;
+            -webkit-text-fill-color: #fff !important;
+        }
+
+        .preportal-input:autofill {
+            color: #fff !important;
+            -webkit-text-fill-color: #fff !important;
+            caret-color: #fff !important;
+            box-shadow: 0 0 0 1000px var(--backgroundblue) inset !important;
+            border-color: var(--darkgray) !important;
+        }
+
+        .preportal-input:-webkit-autofill:focus,
+        .preportal-input:autofill:focus {
+            border-color: var(--lightblue, #60b1e9) !important;
+        }
+
+        .preportal-small-link a { color: var(--babyblue, #7396b9); }
+        .preportal-small-link a:hover {
+            color:var(--lightblue);
+        }
+
+        .legal-links {
+            margin: 2px 0px 0px 0px;
+        }
+
+        .legal-links .legal-link {
+            display: inline-block;
+
+            padding: 4px 3px;
+
+            color: var(--lightergray);
+
+            font-size: 10px;
+            line-height: 1;
+            text-decoration: none;
+
+            opacity: 0.9;
+        }
+
+        .legal-links .legal-link:hover {
+            color: var(--evenlightergray);
+            text-decoration: underline;
+
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="preportal-page">
+    <div id="avatarBackground" aria-hidden="true"></div>
+
+    <main class="preportal-shell">
+        <section class="preportal-card wide" aria-label="Login">
+            <div class="preportal-logo-wrap">
+                <img src="images/header.svg" alt="Mythical Mayham" class="preportal-logo">
+            </div>
+
+            <!--<div id="loginHeading" class="preportal-heading">Welcome Back</div>
+            <p class="preportal-subheading">Log in to continue your Mythical Mayham journey.</p>-->
+
+            
+            
+            <form class="preportal-form" action="/login.php" method="post" novalidate="">
+                <div class="preportal-field">
+                    <label class="preportal-label" for="username">Username</label>
+                    <input id="username" type="text" name="username" class="preportal-input" value="" autocomplete="username" maxlength="255" required="">
+                                    </div>
+
+                <div class="preportal-field">
+                    <label class="preportal-label" for="password">Password</label>
+                    <input id="password" type="password" name="password" class="preportal-input" autocomplete="current-password" required="">
+                                    </div>
+
+                <div class="preportal-primary-action">
+                    <input type="submit" class="btn btn-primary" value="Login">
+                </div>
+            </form>
+
+            <div class="preportal-small-link"><a href="/forgot_password.php">Forgot Password?</a></div>
+            <div class="preportal-small-link">Don't have an account? <a href="/register.php">Sign up now</a></div>
+
+            <div class="legal-links">
+                <span>
+                    <a class="legal-link" href="/core/privacy_policy.php" target="_top">Privacy Policy</a>
+                </span>
+
+                <span>
+                    <a class="legal-link" href="/core/terms_and_conditions.php" target="_top">Terms of Service</a>
+                </span>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        window.ccPrePortalAvatars = ["custom/10430-avi.png","custom/13letterstohell-avi.png","custom/4-shits-&-giggles-avi.png","custom/admire-avi.png","custom/alien-avi.png","custom/alterego-avi.png","custom/artemis-avi.png","custom/ash-hole-avi.png","custom/aveng3rz-avi.png","custom/azorua-avi.png","custom/bigblu-avi.png","custom/burnout-avi.png","custom/catcall77-avi.png","custom/champ-avi2.png","custom/chrisjal-avi.png","custom/chunkus-maximus-avi.png","custom/clark-avi.png","custom/crappy-avi.png","custom/dababy-avi.png","custom/daddy-avi.png","custom/damage-control-avi.png","custom/dan4president-avi.png","custom/darkestsoul-avi.png","custom/darny-avi.png","custom/death-avi.png","custom/deathdealer-avi.png","custom/deimos-avi.png","custom/demented-avi3.png","custom/devour-avi.png","custom/diabolical-banana-avi.png","custom/dog.png","custom/dracula-avi.png","custom/dragon-avi2.png","custom/el-gato-the-second-avi.png","custom/fataljapan-avi.png","custom/friskykitty-avi.png","custom/furball-avi.png","custom/ghost-avi.png","custom/guardian-avi.png","custom/gunner-avi.png","custom/hardcore-avi.png","custom/holylombax-avi.png","custom/i-eat-pussy-like-you-avi.png","custom/immortal-assassin-avi.png","custom/iniquitous-avi.png","custom/itachito-avi.png","custom/itsbeen4mont7-avi.png","custom/kasha-avi.png","custom/keonan-avi2.png","custom/kiggy-avi2.png","custom/kill-prodigy-avi.png","custom/kingmillie-avi.png","custom/kingoem-avi.png","custom/kingston-avi.png","custom/kirawolf-avi3.png","custom/kofi-avi.png","custom/krazy-avi4.png","custom/kurupt-avi.png","custom/leitwulfe-avi2.png","custom/lolp420-avi.png","custom/lolp710-avi.png","custom/loxx-avi2.png","custom/lunaf-avi.png","custom/maestro-avi.png","custom/marlboro-man-avi.png","custom/mckillaster-avi.png","custom/meowsacre-avi.png","custom/millie-avi.png","custom/mitze-avi.png","custom/momo-avi.png","custom/mrkiller-avi.png","custom/mrvica-avi.png","custom/nightmare-avi.png","custom/not-a-dog-avi5.png","custom/ohhorror-avi.png","custom/old-persian.png","custom/onepunchcat-avi2.png","custom/pawpaw-avi.png","custom/pestilence-avi.png","custom/playa-avi.png","custom/poseidona-avi.png","custom/princess-avi.png","custom/prometheus-avi2.png","custom/pumba-avi.png","custom/purrlina-avi.png","custom/pusseidon-avi.png","custom/rambo-avi.png","custom/reaper-avi2.png","custom/redan-avi.png","custom/royalbengal-avi.png","custom/saltysea-avi.png","custom/shalamyne-avi.png","custom/shifty-avi.png","custom/sicarius-avi3.png","custom/sirbonesalot-avi2.png","custom/sludge-avi2.png","custom/smokey-avi.png","custom/sparky-avi.png","custom/spock-avi.png","custom/stormbreaker-avi.png","custom/sylvester-avi.png","custom/tedsterwoo-avi.png","custom/tedsterwoo-jr-avi.png","custom/the-big-dunzel-avi.png","custom/the-defiled-avi.png","custom/the-man-avi6.png","custom/the-woman-avi.png","custom/thugrider-avi.png","custom/tick-tock-avi.png","custom/tigerstar-avi.png","custom/timebomb-avi.png","custom/topdawg-avi.png","custom/trixie-avi.png","custom/trogus-avi.png","custom/undead-avi.png","custom/vickjr-avi.png","custom/voltage-avi4.png","custom/wasteland-avi.png","custom/whiskey-toast-avi.png","custom/wyrd-avi.png"];
+    </script>
+    <script src="js/preportal_background.js"></script>
+
+
+</body></html>

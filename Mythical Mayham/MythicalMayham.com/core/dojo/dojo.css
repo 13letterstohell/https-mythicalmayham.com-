@@ -1,0 +1,1107 @@
+/* Cat Dojo v2.4.1: inherits Cat Champions' shared stylesheet and root palette.
+   Every selector is scoped so loading this in the header cannot restyle the game. */
+   #dojo-root {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px;
+    color: var(--white);
+    font-family: inherit;
+    box-sizing: border-box;
+  }
+  #dojo-root *,
+  #dojo-root *::before,
+  #dojo-root *::after {
+    box-sizing: border-box;
+  }
+  #dojo-root [hidden] {
+    display: none !important;
+  }
+  #dojo-root h1,
+  #dojo-root h2,
+  #dojo-root h3,
+  #dojo-root p {
+    margin: 0;
+  }
+  #dojo-root h1 {
+    font-size: 22px;
+    font-weight: normal;
+  }
+  #dojo-root h2 {
+    font-size: 15px;
+    font-weight: normal;
+  }
+  #dojo-root button,
+  #dojo-root input,
+  #dojo-root select {
+    font: inherit;
+    color: var(--white);
+    border: 1px solid;
+    border-color: var(--lightergray) var(--darkgray) var(--darkgray)
+      var(--lightergray);
+    border-radius: 0;
+    background: transparent;
+    padding: 7px 10px;
+    margin: 0;
+  }
+  #dojo-root button {
+    cursor: pointer;
+  }
+  #dojo-root button:hover:not(:disabled) {
+    border-color: var(--blue);
+    color: var(--lightblue);
+  }
+  #dojo-root button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  #dojo-root :focus-visible,
+  #allReflex:focus-visible {
+    outline: 2px solid var(--darkorange);
+    outline-offset: 2px;
+  }
+  #dojo-root .dojo-toolbar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(230px, 280px);
+    grid-template-areas: "heading notice reflex";
+    gap: 6px 12px;
+    align-items: center;
+    padding-bottom: 6px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--darkgray);
+  }
+  #dojo-root .dojo-heading {
+    grid-area: heading;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  #dojo-root .dojo-heading h1 {
+    font-size: 18px;
+  }
+  #dojo-root .dojo-heading button {
+    padding: 3px 5px;
+    font-size: 11px;
+  }
+  #dojo-root .dojo-preview {
+    font-size: 10px;
+    color: var(--darkorange);
+  }
+  #dojo-root .dojo-small {
+    font-size: 11px;
+    color: var(--evenlightergray);
+  }
+  #dojo-root .dojo-status {
+    grid-area: reflex;
+    min-width: 0;
+  }
+  #dojo-root .dojo-belt {
+    width: 420px;
+    max-width: 100%;
+  }
+  #dojo-root .dojo-belt-art {
+    width: 420px;
+    max-width: 100%;
+    aspect-ratio: 420 / 48;
+    border: 1px dashed var(--lightergray);
+  }
+  #dojo-root .dojo-belt-art.has-image {
+    border: 0;
+  }
+  #dojo-root .dojo-belt-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  #dojo-root .dojo-belt-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0 7px;
+    font-size: 12px;
+  }
+  #dojo-root #belt-next {
+    color: var(--evenlightergray);
+  }
+  #dojo-root .dojo-belt button {
+    margin-top: 10px;
+  }
+  #dojo-root .dojo-reflex {
+    width: 100%;
+  }
+  #dojo-root .dojo-reflex-label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 3px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  #dojo-root #reflex-current {
+    color: var(--darkorange);
+  }
+  #dojo-root #reflex-timer {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  #dojo-root progress {
+    display: block;
+    width: 100%;
+    height: 6px;
+    border: 0;
+    border-radius: 0;
+    appearance: none;
+    background: var(--darkgray);
+  }
+  #dojo-root progress::-webkit-progress-bar {
+    background: var(--darkgray);
+  }
+  #dojo-root progress::-webkit-progress-value {
+    background: var(--blue);
+  }
+  #dojo-root progress::-moz-progress-bar {
+    background: var(--blue);
+  }
+  #dojo-root #reflex-progress::-webkit-progress-value {
+    background: var(--darkorange);
+  }
+  #dojo-root #reflex-progress::-moz-progress-bar {
+    background: var(--darkorange);
+  }
+  #dojo-root #reflex-track {
+    position: relative;
+    display: block;
+    height: 8px;
+    margin: 0;
+    overflow: hidden;
+    background: var(--darkgray);
+  }
+  #dojo-root #reflex-refill-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background: var(--darkorange);
+    opacity: 0.28;
+    pointer-events: none;
+  }
+  #dojo-root #reflex-progress {
+    position: absolute;
+    top: 1px;
+    left: 0;
+    height: 6px;
+    background: transparent;
+  }
+  #dojo-root #reflex-progress::-webkit-progress-bar {
+    background: transparent;
+  }
+  #dojo-root .dojo-columns {
+    --dojo-belt-column-width: 448px;
+    --dojo-column-gap: 28px;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--dojo-belt-column-width);
+    gap: var(--dojo-column-gap);
+    align-items: start;
+  }
+  #dojo-root .dojo-practice-column {
+    /* The in-flow belt column determines the height; the roster cannot expand it. */
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: calc(var(--dojo-belt-column-width) + var(--dojo-column-gap));
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+    container-name: dojo-practice;
+  }
+  #dojo-root .dojo-training {
+    position: relative;
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  #dojo-root .dojo-discipline-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    min-width: 0;
+  }
+  #dojo-root .dojo-upkeep {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    min-width: 0;
+  }
+  #dojo-root .dojo-upkeep > span:first-child {
+    flex: 0 0 auto;
+  }
+  #dojo-root #hourly-fee {
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+  }
+  #dojo-root .dojo-training-heading,
+  #dojo-root .dojo-current-sensei {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  #dojo-root .dojo-training-heading {
+    position: relative;
+    min-height: 24px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+  #dojo-root #active-sensei {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    padding: 3px 0;
+    font-size: 11px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  #dojo-root #sensei-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #dojo-root #show-training {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 3px 5px;
+    font-size: 11px;
+  }
+  #dojo-root .dojo-training.is-effectiveness .dojo-discipline > :not(.dojo-effectiveness-view) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  #dojo-root .dojo-discipline {
+    position: relative;
+    min-width: 0;
+    border: 1px solid;
+    border-color: var(--lightergray) var(--darkgray) var(--darkgray)
+      var(--lightergray);
+    --dojo-cost-width: 112px;
+    padding: 6px;
+    min-height: 56px;
+    display: grid;
+    grid-template-columns:
+      minmax(120px, 1fr) minmax(96px, 1fr)
+      var(--dojo-cost-width) auto;
+    grid-template-areas: "heading score cost controls" "effect score cost controls";
+    gap: 4px 8px;
+    align-items: center;
+    line-height: 1.2;
+  }
+  #dojo-root .dojo-stat-heading {
+    grid-area: heading;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    align-self: end;
+  }
+  #dojo-root .dojo-image-slot {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    border: 1px solid var(--lightergray);
+    vertical-align: middle;
+  }
+  #dojo-root .dojo-image-slot.has-image {
+    border: 0;
+  }
+  #dojo-root .dojo-image-slot img {
+    display: block;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+  }
+  #dojo-root .dojo-section-title {
+    grid-column: 1 / -1;
+    font-size: 16px;
+  }
+  #dojo-root .dojo-focus-star {
+    position: relative;
+    flex: none;
+    border: 0;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1;
+  }
+  #dojo-root .dojo-focus-star,
+  #dojo-root .dojo-focus-star:hover:not(:disabled) {
+    color: var(--dojo-star-color, var(--darkorange, #ee922a));
+  }
+  #dojo-root .dojo-gang-star {
+    --dojo-star-color: var(--green, #71bf72);
+  }
+  #dojo-root .dojo-focus-star:focus-visible {
+    outline-color: currentColor;
+  }
+  #dojo-root .dojo-tooltip {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 4px);
+    z-index: 2;
+    padding: 4px 6px;
+    border: 1px solid var(--lightergray);
+    background: var(--backgroundblue);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: normal;
+    width: max-content; max-width: min(180px, 46vw);
+    white-space: normal;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  #dojo-root .dojo-focus-star:hover .dojo-tooltip,
+  #dojo-root .dojo-focus-star:focus .dojo-tooltip {
+    visibility: visible;
+  }
+  #dojo-root .dojo-stat-heading:has(.dojo-focus-star:hover) .dojo-focus-star:focus:not(:hover) .dojo-tooltip {
+    visibility: hidden;
+  }
+  #dojo-root .dojo-score-wrap {
+    grid-area: score;
+    position: relative;
+    min-width: 0;
+    align-self: center;
+    text-align: center;
+  }
+  #dojo-root .dojo-score {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+    margin-top: 0;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  #dojo-root .dojo-stat-effect {
+    font-size: 10px;
+    color: var(--evenlightergray);
+    grid-area: effect;
+    margin: 0;
+    align-self: start;
+    font-variant-numeric: tabular-nums;
+  }
+  #dojo-root .dojo-effectiveness {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 3px;
+    height: 11px;
+  }
+  #dojo-root .dojo-segment {
+    display: block;
+    min-width: 0;
+    height: 100%;
+    border: 1px solid var(--lightergray);
+  }
+  #dojo-root .dojo-segment > span {
+    display: block;
+    height: 100%;
+    background: var(--blue);
+  }
+  #dojo-root .dojo-focus-controls {
+    grid-area: controls;
+    display: flex;
+    gap: 6px;
+    align-items: stretch;
+    margin-top: 0;
+  }
+  #dojo-root .dojo-quantity {
+    display: flex;
+    align-items: stretch;
+    width: 86px;
+    min-width: 0;
+    border: 1px solid var(--lightergray);
+  }
+  #dojo-root .dojo-quantity button {
+    padding: 3px 5px;
+    border: 0;
+    font-size: 16px;
+    flex: 0 0 22px;
+  }
+  #dojo-root .dojo-quantity input {
+    min-width: 0;
+    width: 100%;
+    flex: 1;
+    padding: 5px 1px;
+    border: 0;
+    text-align: center;
+    font-size: 13px;
+  }
+  #dojo-root .dojo-train {
+    padding: 5px 8px;
+    color: var(--lightblue);
+    border-color: var(--blue);
+    font-size: 14px;
+    width: 104px;
+    white-space: nowrap;
+  }
+  #dojo-root .dojo-train:active:not(:disabled),
+  #dojo-root .dojo-train.is-focusing {
+    background: transparent;
+    border-color: var(--darkblue) var(--blue) var(--blue) var(--darkblue);
+    box-shadow: inset 1px 1px 2px var(--darkblue);
+    color: var(--lightblue);
+    opacity: 1;
+  }
+  #dojo-root .dojo-train-bottom {
+    grid-area: cost;
+    /* Cost text can wrap, but can never resize the score's grid column. */
+    width: var(--dojo-cost-width);
+    min-width: 0;
+    max-width: 100%;
+    min-height: 14px;
+    align-self: center;
+    justify-self: end;
+    text-align: right;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+    margin-top: 0;
+  }
+  #dojo-root .dojo-gain {
+    color: var(--green);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    opacity: 0;
+    transition: opacity 600ms ease;
+  }
+  #dojo-root .dojo-gain.is-visible {
+    opacity: 1;
+    transition: none;
+  }
+  #dojo-root .dojo-score-wrap .dojo-gain {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 2px;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  #dojo-root .dojo-senseis {
+    margin-top: 8px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  #dojo-root .dojo-directory-heading {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  #dojo-root .dojo-directory-heading h2 {
+    margin: 0;
+  }
+  #dojo-root select {
+    padding: 4px;
+    font-size: 12px;
+    background: var(--backgroundblue);
+  }
+  #dojo-root .dojo-sensei-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: 5px;
+    padding: 2px;
+    flex: 1;
+    height: 0;
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    position: relative;
+  }
+  #dojo-root .dojo-sensei-row {
+    min-width: 0;
+  }
+  #dojo-root .dojo-sensei {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 16px;
+    grid-template-areas: "portrait name status" "belt belt belt";
+    align-items: center;
+    gap: 3px 6px;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    text-align: left;
+    padding: 6px;
+  }
+  #dojo-root .dojo-sensei[aria-pressed="true"] {
+    border-color: var(--blue);
+    box-shadow: inset 0 0 0 1px var(--blue);
+  }
+  #dojo-root .dojo-sensei[aria-current="true"] .dojo-sensei-name {
+    color: var(--darkorange);
+  }
+  #dojo-root .dojo-sensei[aria-current="true"] {
+    border-left-color: var(--darkorange);
+  }
+  #dojo-root .dojo-sensei .dojo-portrait {
+    grid-area: portrait;
+  }
+  #dojo-root .dojo-portrait,
+  #dojo-root .dojo-portrait img {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+  #dojo-root .dojo-sensei-name {
+    grid-area: name;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  #dojo-root .dojo-sensei-status {
+    grid-area: status;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    line-height: 1;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--lightblue);
+  }
+  #dojo-root .dojo-sensei[data-status="training"] .dojo-sensei-status {
+    color: var(--darkorange);
+    font-size: 0;
+  }
+  #dojo-root .dojo-sensei[data-status="training"] .dojo-sensei-status::before {
+    content: "";
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid currentColor;
+  }
+  #dojo-root .dojo-sensei[data-status="enrolled"] .dojo-sensei-status {
+    color: var(--green);
+  }
+  #dojo-root .dojo-sensei[data-status="locked"] .dojo-sensei-status {
+    color: var(--evenlightergray);
+  }
+  /* A small padlock, drawn with borders so it inherits the site's palette. */
+  #dojo-root .dojo-sensei[data-status="locked"] .dojo-sensei-status::before {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 8px;
+    top: 7px;
+    left: 3px;
+    border: 1px solid currentColor;
+  }
+  #dojo-root .dojo-sensei[data-status="locked"] .dojo-sensei-status::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 7px;
+    top: 2px;
+    left: 5px;
+    border: 1px solid currentColor;
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+  }
+  #dojo-root .dojo-sensei[data-status="locked"] .dojo-portrait {
+    opacity: 0.55;
+  }
+  #dojo-root .dojo-sensei-belt {
+    grid-area: belt;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 420 / 48;
+    min-height: 12px;
+    overflow: hidden;
+  }
+  #dojo-root .dojo-sensei-belt img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  #dojo-root .dojo-belt-fallback {
+    font-size: 10px;
+    color: var(--evenlightergray);
+    line-height: 1;
+  }
+  #dojo-root .dojo-sensei-belt.has-image .dojo-belt-fallback {
+    display: none;
+  }
+  #dojo-root .dojo-confirm {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    overflow-y: auto;
+    z-index: 2;
+    background: var(--backgroundblue);
+    border: 1px solid var(--lightergray);
+    border-left: 2px solid var(--darkorange);
+    padding: 10px;
+  }
+  #dojo-root .dojo-confirm h3 {
+    font-size: 14px;
+    font-weight: normal;
+  }
+  #dojo-root .dojo-confirm p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 8px 0;
+  }
+  #dojo-root .dojo-confirm button {
+    margin-right: 8px;
+  }
+  #dojo-root .dojo-belt-column {
+    min-width: 0;
+    grid-column: 2;
+  }
+  #dojo-root .dojo-belt-actions {
+    margin-bottom: 10px;
+  }
+  #dojo-root .dojo-belt-path {
+    position: relative;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    --path-percent: 0%;
+  }
+  #dojo-root .dojo-belt-path::before {
+    content: "";
+    position: absolute;
+    width: 2px;
+    left: 6px;
+    top: 44px;
+    bottom: 32px;
+    background: linear-gradient(
+      to bottom,
+      var(--blue) 0 var(--path-percent),
+      var(--lightergray) var(--path-percent) 100%
+    );
+  }
+  #dojo-root .dojo-belt-step {
+    position: relative;
+    padding-left: 28px;
+    height: 76px;
+    display: grid;
+    grid-template-rows: 20px 48px;
+  }
+  #dojo-root .dojo-belt-caption {
+    font-size: 11px;
+    color: var(--evenlightergray);
+  }
+  #dojo-root .dojo-path-marker {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    left: 1px;
+    top: 38px;
+    border: 2px solid var(--lightergray);
+    background: var(--backgroundblue);
+  }
+  /* Belt reward hover/focus: absolute overlay, no belt spacing changes. */
+  #dojo-root .dojo-belt-step { outline-offset: -2px; }
+  #dojo-root .dojo-belt-step:focus-visible { outline: 1px solid var(--blue); }
+  #dojo-root .dojo-belt-tooltip {
+    display: none;
+    position: absolute;
+    z-index: 8;
+    right: calc(100% + 10px);
+    top: 2px;
+    width: 225px;
+    padding: 9px 11px;
+    background: var(--backgroundblue);
+    border: 1px solid var(--lightergray);
+    color: var(--white);
+    box-shadow: 0 3px 12px rgba(0,0,0,.4);
+    font-size: 11px;
+    line-height: 1.55;
+    pointer-events: none;
+  }
+  #dojo-root .dojo-belt-tooltip strong { display: block; color: var(--darkorange); margin-bottom: 3px; }
+  #dojo-root .dojo-belt-step:hover .dojo-belt-tooltip,
+  #dojo-root .dojo-belt-step:focus-visible .dojo-belt-tooltip { display: block; }
+  @media (max-width: 960px) {
+    #dojo-root .dojo-belt-tooltip { right: auto; left: 32px; top: auto; bottom: calc(100% - 18px); }
+  }
+  #dojo-root .dojo-belt-step.is-earned .dojo-path-marker {
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+  #dojo-root .dojo-belt-step.is-current .dojo-path-marker {
+    background: var(--darkorange);
+    border-color: var(--darkorange);
+  }
+  #dojo-root .dojo-belt-step.is-current .dojo-belt-caption {
+    color: var(--white);
+  }
+  #dojo-root .dojo-belt-step.is-locked .dojo-belt-art {
+    opacity: 0.45;
+  }
+  #dojo-root .dojo-belt-step.is-promotable .dojo-belt-art {
+    opacity: 1;
+  }
+  /* Overlay the artwork without changing the belt row's position or dimensions. */
+  /* Entry button overlays White Belt on first visit, centered and prominent.
+     The ten belt rows retain their exact original dimensions and spacing. */
+  #dojo-root #enter {
+    position: absolute;
+    z-index: 5;
+    top: 26px;
+    left: calc(50% + 14px);
+    transform: translateX(-50%);
+    max-width: calc(100% - 42px);
+    min-height: 36px;
+    padding: 6px 14px;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--darkorange);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 2px var(--backgroundblue), 0 0 14px rgba(0,0,0,.7);
+  }
+  #dojo-root #enter:hover:not(:disabled) {
+    color: var(--white);
+    background: var(--blue);
+    border-color: var(--white);
+  }
+  #dojo-root #enter:active:not(:disabled) { box-shadow: inset 0 2px 5px rgba(0,0,0,.65); }
+  #dojo-root #promote {
+    position: absolute;
+    z-index: 1;
+    top: 26px;
+    left: calc(50% + 14px);
+    transform: translateX(-50%);
+    max-width: calc(100% - 40px);
+    height: 36px;
+    padding: 0 14px;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--darkorange);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 2px var(--backgroundblue);
+  }
+  #dojo-root #promote:hover:not(:disabled),
+  #dojo-root #promote:active:not(:disabled) {
+    color: var(--white);
+    background: var(--blue);
+    border-color: var(--white);
+  }
+  #dojo-root .dojo-sensei-details {
+    position: relative;
+    flex: 0 0 auto;
+    min-width: 0;
+    margin-bottom: 5px;
+    padding: 6px;
+    border: 1px solid var(--lightergray);
+  }
+  #dojo-root .dojo-details-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  #dojo-root .dojo-preview-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #dojo-root .dojo-preview-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    border: 0;
+    padding: 0;
+  }
+  #dojo-root .dojo-preview-toggle[aria-pressed="true"] {
+    color: var(--lightblue);
+  }
+  #dojo-root #sensei-details-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  #dojo-root .dojo-preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 5px;
+    max-width: 45%;
+  }
+  #dojo-root .dojo-preview-actions button {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  #dojo-root #sensei-action {
+    border-color: var(--blue);
+  }
+  #dojo-root .dojo-effectiveness-view {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+  }
+  #dojo-root .dojo-details-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+  }
+  #dojo-root .dojo-details-meter {
+    position: relative;
+    min-width: 0;
+  }
+  #dojo-root [data-teaching-note] {
+    display: block; margin-top: 3px; line-height: 1.2;
+  }
+  #dojo-root [data-unavailable] {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--backgroundblue);
+    padding-left: 5px;
+    font-size: 10px;
+  }
+  #dojo-root .dojo-preview-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 18px;
+    overflow-wrap: anywhere;
+  }
+  #dojo-root .dojo-notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-left: 2px solid var(--blue);
+    padding: 8px;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  #dojo-root .dojo-notice-slot {
+    grid-area: notice;
+    min-width: 0;
+    height: 24px;
+  }
+  #dojo-root #loading {
+    font-size: 11px;
+    line-height: 24px;
+  }
+  #dojo-root #notice {
+    height: 100%;
+    margin: 0;
+    flex-wrap: nowrap;
+    padding: 2px 6px;
+    gap: 6px;
+    font-size: 11px;
+  }
+  #dojo-root #message {
+    min-width: 0;
+    max-height: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    white-space: nowrap;
+    line-height: 1.4;
+  }
+  #dojo-root #dismiss {
+    flex-shrink: 0;
+  }
+  #dojo-root .dojo-error {
+    border-left-color: var(--red);
+  }
+  #dojo-root #dismiss {
+    margin-left: auto;
+    border: 0;
+    padding: 0 5px;
+  }
+  #dojo-root #dojo-history,
+  #dojo-root .dojo-dev {
+    margin-top: 20px;
+    border-top: 1px solid var(--darkgray);
+    padding-top: 12px;
+  }
+  #dojo-root .dojo-history-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  #dojo-root .dojo-table-scroll {
+    overflow-x: auto;
+  }
+  #dojo-root table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 11px;
+  }
+  #dojo-root th,
+  #dojo-root td {
+    border-bottom: 1px solid var(--darkgray);
+    padding: 8px 6px;
+    white-space: nowrap;
+  }
+  #dojo-root th {
+    color: var(--evenlightergray);
+    font-weight: normal;
+  }
+  #dojo-root .dojo-dev summary {
+    cursor: pointer;
+    color: var(--darkorange);
+    font-size: 12px;
+  }
+  #dojo-root .dojo-dev p {
+    margin: 10px 0;
+  }
+  #dojo-root .dojo-dev button {
+    margin: 5px 5px 0 0;
+    font-size: 11px;
+  }
+  #dojo-root .dojo-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #allReflex {
+    cursor: pointer;
+  }
+  @media (max-width: 960px) {
+    #dojo-root .dojo-columns {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+    }
+    #dojo-root .dojo-belt-column {
+      grid-column: 1;
+      width: 448px;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    #dojo-root .dojo-belt-step {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #dojo-root .dojo-practice-column,
+    #dojo-root .dojo-senseis {
+      display: block;
+    }
+    #dojo-root .dojo-practice-column {
+      position: static;
+      grid-column: 1;
+    }
+    #dojo-root .dojo-sensei-list {
+      height: auto;
+      min-height: 0;
+      max-height: 300px;
+    }
+  }
+  @media (max-width: 760px) {
+    #dojo-root .dojo-toolbar {
+      grid-template-columns: minmax(0, 1fr) minmax(210px, 250px);
+      grid-template-areas: "heading reflex" "notice notice";
+      gap: 4px 10px;
+    }
+  }
+  @media (max-width: 520px) {
+    #dojo-root .dojo-toolbar {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "heading" "reflex" "notice";
+    }
+    #dojo-root .dojo-heading button {
+      margin-left: auto;
+    }
+  }
+  @media (max-width: 600px) {
+    #dojo-root .dojo-notice {
+      flex-wrap: wrap;
+    }
+  }
+  /* Reflow only the practice area when its own column becomes narrow. */
+  @container dojo-practice (max-width: 670px) {
+    #dojo-root .dojo-discipline {
+      grid-template-columns: minmax(110px, 1fr) minmax(90px, 1.1fr) auto;
+      grid-template-areas: "heading score controls" "effect score cost";
+    }
+  }
+  @container dojo-practice (max-width: 480px) {
+    #dojo-root .dojo-directory-heading {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    #dojo-root .dojo-upkeep {
+      grid-column: 1 / -1;
+    }
+    #dojo-root .dojo-train {
+      width: 88px;
+      padding: 5px 4px;
+      font-size: 12px;
+    }
+    #dojo-root .dojo-quantity {
+      width: 86px;
+    }
+  }
+  @container dojo-practice (max-width: 390px) {
+    #dojo-root .dojo-discipline {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "heading score" "effect score" "cost controls";
+      row-gap: 6px;
+    }
+    #dojo-root .dojo-train-bottom {
+      text-align: left;
+      justify-self: start;
+    }
+    #dojo-root .dojo-focus-controls {
+      justify-content: flex-end;
+    }
+  }
+  
+  #dojo-root .dojo-confirm p {
+    overflow-wrap: anywhere;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #dojo-root .dojo-gain {
+      transition: none;
+    }
+  }
+  
+/* Billing status: preserve the existing compact layout. */
+#dojo-root .dojo-fee-suspended,
+#dojo-root .dojo-sensei[data-status="suspended"] .dojo-sensei-status { color: var(--orange, #ffa500); }

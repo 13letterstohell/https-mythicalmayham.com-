@@ -1,0 +1,218 @@
+/* v2.4.9 â€” shared responsive page grid and expandable profile panels. */
+/* Only these profile documents load this stylesheet. Keep the viewport fixed
+   during inline expansion rather than letting scroll anchoring chase content. */
+   html:has(#profileGrid.cc-profile-grid) { overflow-anchor: none; }
+   #profileGrid.cc-profile-grid {
+     --cc-profile-left: 240px;
+     display: grid;
+     grid-template-columns: minmax(0,var(--cc-profile-left)) minmax(0,660px);
+     grid-template-areas: "heading heading" "left middle" "right right";
+     gap: 14px 16px;
+     align-items: start; justify-content: center;
+     width: 100%; max-width: 1440px; box-sizing: border-box;
+     padding: 12px; margin: 0 auto;
+     text-align: left;
+   }
+   #profileGrid.cc-profile-public { --cc-profile-left: 296px; }
+   #profileGrid.cc-profile-grid > .profileCol {
+     float: none; width: auto; max-width: 100%; min-width: 0;
+     padding: 0; margin: 0; box-sizing: border-box;
+     overflow-wrap: anywhere;
+   }
+   #profileGrid.cc-profile-grid > #profileLeft { grid-area: left; text-align: center; }
+   #profileGrid.cc-profile-grid > #profileMiddle { grid-area: middle; text-align: left; }
+   #profileGrid.cc-profile-grid > #profileRight { grid-area: right; }
+   .cc-profile-heading {
+     grid-area: heading; min-width: 0; padding: 0 0 10px;
+     border-bottom: 1px solid #303334;
+     font: 20px/1.35 Arial,sans-serif; color: var(--white,#fff);
+     overflow-wrap: anywhere; text-align: left;
+   }
+   .cc-profile-heading[hidden] { display: none; }
+   .cc-profile-grid #profileLeft .icon_256 { max-width: 100%; height: auto; }
+   .cc-profile-public #profileLeft > span:first-child { display: block; }
+   .cc-profile-grid #profileRight #chat-container { max-width: 100%; min-width: 0; }
+   .cc-profile-grid #message-container { overflow-wrap: anywhere; }
+   /* Preserve pasted line breaks in published profile comments, without changing chat. */
+   .cc-profile-public .wall-container .message-content { white-space: pre-wrap; overflow-wrap: anywhere; }
+   .cc-profile-grid #input-container { display: flex; gap: 6px; }
+   .cc-profile-grid #message-input { flex: 1 1 0; width: auto; min-width: 0; max-width: none; resize: vertical; overflow-wrap: anywhere; }
+   .cc-profile-grid #send-button { flex: 0 0 auto; width: auto; min-width: 54px; }
+   .cc-profile-grid .cc-profile-skills { width: 296px; max-width: 100%; margin: 0 auto; container-type: inline-size; }
+   .cc-profile-skills .skill-grid-item {
+     --cc-skill-size: min(64px,calc((100cqi - 24px) / 4));
+     position: relative; flex: 0 0 auto; width: var(--cc-skill-size); height: var(--cc-skill-size);
+     margin: 3px; padding-top: 0;
+   }
+   .cc-profile-skills .grid-text { position: absolute; }
+   .cc-profile-public .cc-profile-skills .skill-grid-item { margin-bottom: 18px; }
+   .cc-profile-public .cc-profile-skills :is(.skill-top-row,.skill-middle-row,.skill-bottom-row) { margin-bottom: 2px; }
+   .cc-profile-public .cc-profile-skills .grid-text {
+     top: calc(100% + 2px); left: 0; right: 0; transform: none;
+     text-align: center; line-height: 14px; white-space: nowrap; pointer-events: none;
+   }
+   .cc-profile-public .itemProps .itemName {
+     width: min-content; min-width: 64px;
+     overflow-wrap: normal; word-break: normal; hyphens: none;
+   }
+   .cc-profile-skills .skill-grid-item > :not(.grid-text) { max-width: 100%; }
+   .cc-profile-skills .skill-grid-item img { max-width: 100% !important; height: auto !important; }
+   .cc-profile-equipment-group { flex: 0 0 100%; color: #888; font-variant: small-caps; font-size: 15px; }
+   .cc-profile-grid .itemPropsGrid > .spacer { flex: 0 0 100%; }
+   @media (min-width: 1320px) {
+     #profileGrid.cc-profile-grid {
+       grid-template-columns: minmax(0,var(--cc-profile-left)) minmax(0,660px) minmax(250px,1fr);
+       grid-template-areas: "heading heading heading" "left middle right";
+     }
+   }
+   @media (max-width: 759px) {
+     #profileGrid.cc-profile-grid {
+       grid-template-columns: minmax(0,1fr);
+       grid-template-areas: "heading" "left" "middle" "right";
+       gap: 12px; padding: 10px;
+     }
+     .cc-profile-heading { font-size: 17px; }
+     .cc-profile-grid #profileLeft .icon_256 { width: 180px; }
+     .cc-profile-grid #profileLeft { justify-self: stretch; }
+     .cc-profile-grid .load-buttons { flex-wrap: wrap; }
+   }
+   /* A compact, borderless section with a single header rule. Bound the
+      profile tracks and panel widths so the data does not spread on wide screens.
+      Container queries respond to the actual panel width. */
+   .cc-pa-panel, .cc-pa-stats {
+     container-type: inline-size;
+     box-sizing: border-box; min-width: 0; width: 100%; max-width: 660px;
+     margin: 0 0 14px; padding: 0;
+     background: transparent; border: 0; border-radius: 0;
+     color: var(--white,#fff); font: 14px/1.45 Arial,sans-serif;
+     font-variant-numeric: tabular-nums; text-align: left;
+   }
+   .cc-pa-panel *, .cc-pa-stats * { box-sizing: border-box; }
+   /* Shared column geometry: one continuous, non-interactive rule in the gutter.
+      Keep expanded equations entirely on the Attributes side of the divider. */
+   .cc-pa-panel {
+     position: relative;
+     --cc-pa-disc-width: 204px;
+     --cc-pa-column-gap: clamp(12px,3cqi,26px);
+   }
+   .cc-pa-panel::after {
+     content: ""; position: absolute; top: 0; bottom: 0; width: 1px;
+     right: calc(2px + var(--cc-pa-disc-width) + var(--cc-pa-column-gap) / 2);
+     background: var(--gray,#333839); pointer-events: none;
+   }
+   .cc-pa-head {
+     display: grid; grid-template-columns: minmax(0,1fr) minmax(0,var(--cc-pa-disc-width));
+     align-items: center; gap: var(--cc-pa-column-gap); background: transparent;
+     padding: 4px 2px 6px; border-bottom: 1px solid var(--gray,#333839);
+     margin-bottom: 4px;
+   }
+   .cc-pa-head .profile-section-title, .cc-pa-stats > .profile-section-title {
+     font-size: 15px; font-weight: bold; color: var(--blue,#327daf);
+   }
+   .cc-pa-head-left { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; flex-wrap: wrap; }
+   .cc-pa-head-attr { text-align: left; }
+   .cc-pa-head-disc { text-align: right; padding-right: 4px; }
+   .cc-pa-panel .cc-pa-toggle, .cc-pa-stats .cc-pa-ratio-toggle {
+     appearance: none; border: 0; border-radius: 0; background: none;
+     box-shadow: none; margin: 0; min-width: 0; max-width: 100%;
+     font: inherit; color: inherit; text-transform: none; letter-spacing: normal;
+     cursor: pointer; overflow-wrap: anywhere;
+   }
+   .cc-pa-panel .cc-pa-toggle { font: 12px Arial,sans-serif; color: #aaa; padding: 4px 6px; white-space: nowrap; }
+   .cc-pa-panel .cc-pa-toggle:hover { color: #fff; }
+   .cc-pa-entry { margin: 0; padding: 0; border: 0; border-radius: 0; }
+   
+   /* Attributes on the left; their corresponding disciplines on the right. */
+   .cc-pa-row {
+     display: grid; grid-template-columns: minmax(0,1fr) minmax(0,var(--cc-pa-disc-width));
+     gap: var(--cc-pa-column-gap); align-items: center; padding: 5px 2px;
+     list-style: none; cursor: pointer; border-radius: 0; background: transparent;
+   }
+   .cc-pa-row::-webkit-details-marker { display: none; }
+   .cc-pa-row::marker { content: ""; }
+   .cc-pa-row > *, .cc-pa-attribute-group > * { min-width: 0; }
+   .cc-pa-row:focus-visible, .cc-pa-toggle:focus-visible, .cc-pa-ratio-toggle:focus-visible {
+     outline: 1px solid var(--blue,#327daf); outline-offset: -2px;
+   }
+   .cc-pa-entry[open] > .cc-pa-row { background: transparent; }
+   .cc-pa-attribute-group {
+     display: grid; align-items: center; gap: 8px; min-width: 0;
+     grid-template-columns: minmax(0,110px) minmax(0,1fr);
+   }
+   /* Keep the icon, name and breed star together. If the pair is too wide,
+      move the whole score below its label without splitting the digits. */
+   .cc-pa-discipline-group {
+     display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px;
+     min-width: 0; padding-right: 4px;
+   }
+   .cc-pa-discipline-group > * { flex: none; white-space: nowrap; overflow-wrap: normal; }
+   .cc-pa-discipline { display: flex; align-items: center; gap: 5px; }
+   .cc-pa-discipline img { flex: 0 0 16px; width: 16px; height: 16px; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+   .cc-pa-discipline img[hidden] { display: none; }
+   .cc-pa-star { flex: 0 0 auto; font-size: 12px; color: var(--darkorange,#d5921f); }
+   .cc-pa-focus { margin-left: auto; font-weight: normal; text-align: right; }
+   .cc-pa-attribute { color: var(--white,#fff); overflow-wrap: anywhere; }
+   .cc-pa-value { display: flex; align-items: center; justify-content: flex-end; gap: 7px; color: var(--white,#fff); font-weight: normal; text-align: right; }
+   /* Keep each signed term together where possible, but allow exceptionally
+      large numbers to wrap rather than widening the page. Literal spaces in the
+      markup preserve the equation when copied as plain text. */
+   .cc-pa-display { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 1px 4px; min-width: 0; max-width: 100%; }
+   .cc-pa-display > span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+   .cc-pa-result { min-width: 0; overflow-wrap: anywhere; }
+   .cc-pa-equals { color: var(--offwhite,#aaa); font-weight: normal; }
+   .cc-pa-core, .cc-pa-result { color: var(--white,#fff); }
+   .cc-pa-special { color: var(--orange,#e68a30); font-weight: normal; }
+   .cc-pa-bonus { color: var(--green,#43bc36); font-weight: normal; }
+   .cc-pa-passive-color { color: var(--blue,#327daf); }
+   .cc-pa-chevron { width: 6px; height: 6px; border-right: 1.5px solid #888; border-bottom: 1.5px solid #888; transform: rotate(45deg); margin-top: -3px; margin-right: 2px; flex: 0 0 6px; }
+   .cc-pa-entry[open] .cc-pa-chevron { transform: rotate(225deg); margin-top: 3px; }
+   /* Compact, right-aligned calculation. Match the numeric edge above (7px
+      gap + 6px chevron + 2px chevron margin). Keep each formula on its own side
+      of the divider, and match the left-aligned summaries at narrow widths. */
+   .cc-pa-breakdown { background: transparent; margin: 0 calc(2px + var(--cc-pa-disc-width) + var(--cc-pa-column-gap)) 5px 2px; padding: 1px 15px 3px 0; border: 0; }
+   .cc-pa-equation { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 2px 5px; min-width: 0; max-width: 100%; font-size: 12px; line-height: 1.4; text-align: right; font-weight: normal; }
+   .cc-pa-equation > span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+   .cc-pa-combat .cc-pa-equation { column-gap: 12px; }
+   .cc-pa-combat-total { font-weight: normal; }
+   .cc-pa-calc-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 2px 0; font-size: 12px; }
+   .cc-pa-calc-line > span { min-width: 0; overflow-wrap: anywhere; }
+   .cc-pa-calc-line > span:last-child { text-align: right; }
+   .cc-pa-stats > .profile-section-title { background: transparent; border-bottom: 1px solid var(--gray,#333839); padding: 4px 2px 6px; margin-bottom: 4px; }
+   .cc-pa-stats-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px clamp(12px,3cqi,26px); padding: 3px 2px; }
+   .cc-pa-stat { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; min-width: 0; }
+   .cc-pa-stat > * { min-width: 0; overflow-wrap: anywhere; }
+   .cc-pa-stat-value { text-align: right; }
+   .cc-pa-stats .cc-pa-ratio-toggle { padding: 0; text-align: right; }
+   .cc-pa-ratio { grid-column: 1/-1; background: transparent; border-left: 2px solid var(--darkgray,#282d2e); padding: 1px 8px; }
+   .cc-pa-ratio[hidden] { display: none; }
+   /* Pair each attribute and discipline on opposite sides at all widths.
+      At narrower panel widths, stack the label above the value within each half. */
+   @container (width <= 600px) {
+     /* Share one digit width across the divider, header, scores and formulas.
+        Allow for 1,000,000,000,000.0000 after rounding and the 4px inset. */
+     .cc-pa-panel::after, .cc-pa-head, .cc-pa-row, .cc-pa-breakdown {
+       font-size: 13px;
+       --cc-pa-disc-width: clamp(calc(20ch + 4px),32cqi,165px);
+       --cc-pa-column-gap: 16px;
+     }
+     .cc-pa-attribute-group { grid-template-columns: minmax(0,1fr); gap: 2px; }
+     .cc-pa-attribute { font-size: 12px; color: var(--offwhite,#ccc); }
+     .cc-pa-value { justify-content: flex-start; text-align: left; }
+     .cc-pa-display { justify-content: flex-start; }
+     .cc-pa-breakdown { padding: 1px 0 3px; }
+     .cc-pa-equation { justify-content: flex-start; text-align: left; }
+     .cc-pa-discipline-group { flex-flow: column nowrap; align-items: flex-end; }
+   }
+   @container (width <= 460px) {
+     .cc-pa-head { padding: 4px 2px 6px; }
+     .cc-pa-head .profile-section-title { font-size: 13px; }
+     .cc-pa-panel .cc-pa-toggle { font-size: 11px; padding: 4px 2px; }
+     .cc-pa-row { padding: 5px 2px; }
+     .cc-pa-stats-grid { gap: 5px 15px; font-size: 12px; }
+   }
+   @container (width <= 310px) {
+     .cc-pa-panel::after, .cc-pa-head, .cc-pa-row, .cc-pa-breakdown { font-size: 12px; }
+     .cc-pa-head .profile-section-title { font-size: 12px; }
+     .cc-pa-stats-grid { grid-template-columns: minmax(0,1fr); }
+   }
+   
